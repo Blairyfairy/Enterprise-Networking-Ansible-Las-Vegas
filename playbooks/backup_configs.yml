@@ -1,0 +1,7 @@
+---
+- name: Backup Network Configurations
+  hosts: all
+  gather_facts: false
+
+  roles:
+    - role: network_backup

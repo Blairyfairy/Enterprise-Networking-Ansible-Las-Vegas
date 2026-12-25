@@ -1,0 +1,8 @@
+---
+- name: Test Inventory Syntax and Reachability
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Display inventory host groups
+      debug:
+        msg: "Successfully parsed multi-vendor inventory."

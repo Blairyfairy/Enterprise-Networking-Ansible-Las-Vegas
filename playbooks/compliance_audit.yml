@@ -1,0 +1,7 @@
+---
+- name: Venue Network Compliance and Security Audit
+  hosts: all
+  gather_facts: false
+
+  roles:
+    - role: baseline_hardening

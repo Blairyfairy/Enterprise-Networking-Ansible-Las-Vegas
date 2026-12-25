@@ -1,0 +1,12 @@
+---
+- name: Main Venue Infrastructure Orchestration
+  hosts: all
+  gather_facts: false
+
+  pre_tasks:
+    - name: Verify network connectivity
+      ping:
+
+  roles:
+    - role: baseline_hardening
+    - role: network_backup

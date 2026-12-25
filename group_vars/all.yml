@@ -1,0 +1,9 @@
+---
+ntp_servers:
+  - 10.0.0.100
+  - 10.0.0.101
+dns_servers:
+  - 10.0.0.10
+  - 10.0.0.11
+domain_name: venue.internal
+snmp_location: "Main Convention Complex - Core Data Center"

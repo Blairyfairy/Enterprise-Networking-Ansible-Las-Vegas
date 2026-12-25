@@ -1,0 +1,23 @@
+all:
+  children:
+    cisco_switches:
+      hosts:
+        core-sw-01.venue.internal:
+          ansible_host: 10.100.1.1
+          ansible_network_os: cisco.ios.ios
+        core-sw-02.venue.internal:
+          ansible_host: 10.100.1.2
+          ansible_network_os: cisco.ios.ios
+    juniper_routers:
+      hosts:
+        edge-rt-01.venue.internal:
+          ansible_host: 10.100.2.1
+          ansible_network_os: junipernetworks.junos.junos
+    brocade_distribution:
+      hosts:
+        hall-dist-01.venue.internal:
+          ansible_host: 10.100.3.1
+          ansible_network_os: community.network.brocade_fastiron
+  vars:
+    ansible_user: automation_admin
+    ansible_ssh_pass: "{{ lookup('env', 'ANSIBLE_NET_PASSWORD') }}"

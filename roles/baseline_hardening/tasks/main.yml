@@ -1,0 +1,11 @@
+---
+- name: Enforce global NTP configuration on Cisco
+  cisco.ios.ios_ntp:
+    servers: "{{ ntp_servers }}"
+    state: present
+  when: ansible_network_os == 'cisco.ios.ios'
+
+- name: Enforce global NTP configuration on Juniper
+  junipernetworks.junos.junos_system:
+    ntp_servers: "{{ ntp_servers }}"
+  when: ansible_network_os == 'junipernetworks.junos.junos'

@@ -1,0 +1,14 @@
+---
+- name: Take backup of Cisco devices
+  cisco.ios.ios_config:
+    backup: yes
+    backup_options:
+      dir_path: ./backups/cisco/
+  when: ansible_network_os == 'cisco.ios.ios'
+
+- name: Take backup of Juniper devices
+  junipernetworks.junos.junos_config:
+    backup: yes
+    backup_options:
+      dir_path: ./backups/juniper/
+  when: ansible_network_os == 'junipernetworks.junos.junos'

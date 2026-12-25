@@ -1,0 +1,24 @@
+---
+- name: Provision Temporary Convention Event VLANs
+  hosts: cisco_switches:juniper_routers
+  gather_facts: false
+
+  vars:
+    event_vlan_id: 3050
+    event_vlan_name: "EXHIBITOR-HIGH-DENSITY"
+
+  tasks:
+    - name: Ensure Event VLAN is configured on Cisco Infrastructure
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: "{{ event_vlan_id }}"
+            name: "{{ event_vlan_name }}"
+            state: active
+      when: ansible_network_os == 'cisco.ios.ios'
+
+    - name: Ensure Event VLAN is configured on Juniper Infrastructure
+      junipernetworks.junos.junos_vlans:
+        config:
+          - name: "{{ event_vlan_name }}"
+            vlan_id: "{{ event_vlan_id }}"
+      when: ansible_network_os == 'junipernetworks.junos.junos'
